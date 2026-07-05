@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f7f5f0;
+  --foreground: #16231f;
+
+  --card: #ffffff;
+  --card-foreground: #16231f;
+
+  --popover: #ffffff;
+  --popover-foreground: #16231f;
+
+  --primary: #0f6e63;
+  --primary-foreground: #f7fdfb;
+
+  --secondary: #e7f2ee;
+  --secondary-foreground: #0f6e63;
+
+  --muted: #eeece4;
+  --muted-foreground: #6b7570;
+
+  --accent: #d9efe9;
+  --accent-foreground: #0f6e63;
+
+  --destructive: #c4432f;
+  --destructive-foreground: #fff6f4;
+
+  --border: #e1ddd2;
+  --input: #e1ddd2;
+  --ring: #0f6e63;
+
+  --status-normal: #1a8f5a;
+  --status-normal-bg: #e6f6ee;
+  --status-borderline: #b8860b;
+  --status-borderline-bg: #fbf1de;
+  --status-alert: #c4432f;
+  --status-alert-bg: #fbe9e6;
+
+  --radius: 0.85rem;
+}
+
+.dark {
+  --background: #0e1613;
+  --foreground: #e9f2ee;
+
+  --card: #131f1b;
+  --card-foreground: #e9f2ee;
+
+  --popover: #131f1b;
+  --popover-foreground: #e9f2ee;
+
+  --primary: #4fb8a3;
+  --primary-foreground: #06120f;
+
+  --secondary: #1b2b26;
+  --secondary-foreground: #7fd5bd;
+
+  --muted: #16211d;
+  --muted-foreground: #93a39c;
+
+  --accent: #1c2f29;
+  --accent-foreground: #7fd5bd;
+
+  --destructive: #e5695a;
+  --destructive-foreground: #1a0a08;
+
+  --border: #223530;
+  --input: #223530;
+  --ring: #4fb8a3;
+
+  --status-normal: #4ecf98;
+  --status-normal-bg: #12241c;
+  --status-borderline: #e0b64a;
+  --status-borderline-bg: #2a2313;
+  --status-alert: #ea7669;
+  --status-alert-bg: #2a1613;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-status-normal: var(--status-normal);
+  --color-status-normal-bg: var(--status-normal-bg);
+  --color-status-borderline: var(--status-borderline);
+  --color-status-borderline-bg: var(--status-borderline-bg);
+  --color-status-alert: var(--status-alert);
+  --color-status-alert-bg: var(--status-alert-bg);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* Signature "pulse line" motif used sparingly for loading/hero moments */
+@keyframes pulse-draw {
+  0% { stroke-dashoffset: 340; }
+  60% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -340; }
+}
+.pulse-line-path {
+  stroke-dasharray: 340;
+  animation: pulse-draw 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-line-path { animation: none; }
+}
